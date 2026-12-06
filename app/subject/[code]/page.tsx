@@ -3,6 +3,11 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import NotFound from "@/app/non-found";
 
+export async function generateStaticParams() {
+  return Object.keys(subjects).map((code) => ({
+    code,
+  }));
+}
 
 export default async function SubjectPage({
     params,
